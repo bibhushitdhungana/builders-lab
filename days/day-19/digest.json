@@ -1,1 +1,52 @@
-{"generated": null, "weather": null, "news": []}
+{
+  "generated": "2026-12-12T12:12:10.890451+00:00",
+  "weather": {
+    "now": 13.3,
+    "code": 2,
+    "max": 17.9,
+    "min": 8.4,
+    "rain": 98
+  },
+  "news": [
+    {
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "score": 188
+    },
+    {
+      "title": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "score": 1509
+    },
+    {
+      "title": "Notes on the TRACE Act",
+      "url": "https://neilmacintyre.com/posts/trace-act/",
+      "score": 151
+    },
+    {
+      "title": "LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage",
+      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
+      "score": 17
+    },
+    {
+      "title": "How Diplomats See the World",
+      "url": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
+      "score": 308
+    },
+    {
+      "title": "Cosmopolitan v5.0",
+      "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+      "score": 321
+    },
+    {
+      "title": "Show HN: Building a Peer to Peer \"Internet\"",
+      "url": "https://github.com/plainprince/pwb",
+      "score": 10
+    },
+    {
+      "title": "Show HN: I built a retro game console for my kids",
+      "url": "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "score": 281
+    }
+  ]
+}
