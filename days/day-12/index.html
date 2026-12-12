@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himal Brew · Coffee from the hills</title>
+  <style>
+    *{box-sizing:border-box;margin:0}
+    body{font-family:Georgia,"Times New Roman",serif;color:#2b1d14;background:#fbf6ef}
+    a{color:inherit}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;font-family:system-ui,sans-serif}
+    nav .logo{font-weight:800;font-size:1.3rem;font-family:Georgia,serif}
+    nav ul{display:flex;gap:24px;list-style:none;padding:0}
+    nav a{text-decoration:none}
+    .btn{display:inline-block;background:#6b3e1f;color:#fff;padding:14px 26px;border-radius:99px;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600}
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:6vh 6vw 10vh}
+    .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin-bottom:20px}
+    .hero p{font-size:1.15rem;line-height:1.6;margin-bottom:28px;color:#5a4636;font-family:system-ui,sans-serif}
+    .cup{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#3b2314 0 38%,#c89b6d 39% 46%,#f3e3cf 47% 62%,transparent 63%),linear-gradient(135deg,#e7cfae,#c89b6d);display:grid;place-items:center;font-size:5rem}
+    section{padding:10vh 6vw}
+    h2{font-size:2.2rem;margin-bottom:28px;text-align:center}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .features div{background:#fff;border-radius:18px;padding:28px;box-shadow:0 4px 20px rgba(60,30,10,.06);font-family:system-ui,sans-serif}
+    .features b{display:block;font-size:1.1rem;margin:10px 0 6px;font-family:Georgia,serif}
+    .menu{max-width:640px;margin:0 auto;font-family:system-ui,sans-serif}
+    .menu div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed #d8c4ab}
+    .cta{background:#2b1d14;color:#fbf6ef;text-align:center;border-radius:28px;margin:0 6vw 10vh}
+    .cta p{font-family:system-ui,sans-serif;margin:-10px 0 24px;color:#d8c4ab}
+    .cta .btn{background:#e7a95b;color:#2b1d14}
+    footer{text-align:center;padding:30px;font-family:system-ui,sans-serif;font-size:.85rem;color:#8b7461}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}nav ul{display:none}}
+  </style>
+</head>
+<body>
+  <nav><span class="logo">☕ Himal Brew</span><ul><li><a href="#why">Why us</a></li><li><a href="#menu">Menu</a></li><li><a href="#visit">Visit</a></li></ul><a class="btn" href="#visit">Order now</a></nav>
+  <header class="hero">
+    <div>
+      <h1>Coffee grown in the hills of Nepal.</h1>
+      <p>Single-origin beans from Gulmi and Nuwakot farms, roasted fresh every week in Kathmandu.</p>
+      <a class="btn" href="#menu">See the menu</a>
+    </div>
+    <div class="cup">☕</div>
+  </header>
+  <section id="why">
+    <h2>Why Himal Brew</h2>
+    <div class="features">
+      <div>🌱<b>Direct from farmers</b>We buy straight from 40+ smallholder farms and pay above market price.</div>
+      <div>🔥<b>Roasted weekly</b>Small batches, so every bag you get is under 7 days old.</div>
+      <div>🛵<b>Delivered in 1 hour</b>Anywhere inside the Ring Road, hot or as whole beans.</div>
+    </div>
+  </section>
+  <section id="menu">
+    <h2>Menu</h2>
+    <div class="menu">
+      <div><span>Himalayan Espresso</span><span>Rs 180</span></div>
+      <div><span>Gulmi Pour-over</span><span>Rs 260</span></div>
+      <div><span>Iced Honey Latte</span><span>Rs 320</span></div>
+      <div><span>Masala Cold Brew</span><span>Rs 300</span></div>
+      <div><span>Whole beans, 250 g</span><span>Rs 950</span></div>
+    </div>
+  </section>
+  <section class="cta" id="visit">
+    <h2>Come say namaste</h2>
+    <p>Jhamsikhel, Lalitpur · Open 7 AM to 8 PM every day</p>
+    <a class="btn" href="#">Get directions</a>
+  </section>
+  <footer>Himal Brew is a pretend business made for <a href="../../">Builder's Lab</a>, Day 12.</footer>
+</body>
+</html>

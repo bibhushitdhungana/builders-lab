@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-do list · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#123d3a;--accent:#34d399}</style>
+  <style>
+    ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    li { display: flex; align-items: center; gap: 10px; background: #1a1d24; padding: 12px; border-radius: 10px; }
+    li span { flex: 1; cursor: pointer; }
+    li.done span { text-decoration: line-through; color: #6b7280; }
+    li button { padding: 4px 10px; }
+    .filters button.active { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>To-do</h1>
+    <p class="sub">Your tasks stay saved, even after you close the tab.</p>
+    <form id="form" class="row"><input id="text" placeholder="What needs doing?" autocomplete="off" style="flex:4"><button class="primary">Add</button></form>
+    <div class="row filters"><button data-f="all" class="active">All</button><button data-f="open">Open</button><button data-f="done">Done</button></div>
+    <ul id="list"></ul>
+    <div class="row"><span class="muted" id="count"></span><button id="clear" style="flex:0 0 auto">Clear done</button></div>
+  </main>
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("todo-tasks") || "[]");
+    let filter = "all";
+    const list = document.getElementById("list");
+    const save = () => localStorage.setItem("todo-tasks", JSON.stringify(tasks));
+    function render() {
+      list.innerHTML = "";
+      tasks.filter(t => filter === "all" || (filter === "done") === t.done).forEach(t => {
+        const li = document.createElement("li");
+        li.className = t.done ? "done" : "";
+        const span = document.createElement("span"); span.textContent = t.text;
+        span.onclick = () => { t.done = !t.done; save(); render(); };
+        const del = document.createElement("button"); del.textContent = "✕";
+        del.onclick = () => { tasks = tasks.filter(x => x !== t); save(); render(); };
+        li.append(span, del); list.appendChild(li);
+      });
+      const open = tasks.filter(t => !t.done).length;
+      document.getElementById("count").textContent = open + " task" + (open === 1 ? "" : "s") + " left";
+    }
+    document.getElementById("form").onsubmit = e => {
+      e.preventDefault();
+      const input = document.getElementById("text");
+      if (!input.value.trim()) return;
+      tasks.push({ text: input.value.trim(), done: false }); input.value = ""; save(); render();
+    };
+    document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); filter = b.dataset.f; render();
+    });
+    document.getElementById("clear").onclick = () => { tasks = tasks.filter(t => !t.done); save(); render(); };
+    render();
+  </script>
+</body>
+</html>

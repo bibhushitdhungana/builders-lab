@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit tracker · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#123d3a;--accent:#34d399}</style>
+  <style>
+    .habit{background:#1a1d24;border-radius:12px;padding:14px}
+    .habit header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .streak{color:var(--accent);font-weight:700}
+    .days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+    .days button{aspect-ratio:1;padding:0;font-size:.65rem;border-radius:6px;color:#9aa0aa}
+    .days button.on{background:var(--accent);border-color:var(--accent);color:#111}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Habit tracker</h1>
+    <p class="sub">Tap a day to mark it done. Don't break the chain.</p>
+    <form id="form" class="row"><input id="name" placeholder="New habit, e.g. Drink 2L water" style="flex:4"><button class="primary">Add</button></form>
+    <div id="habits" style="display:flex;flex-direction:column;gap:12px"></div>
+  </main>
+  <script>
+    let habits = JSON.parse(localStorage.getItem("habits") || '[{"name":"Build something","days":[]}]');
+    const key = d => d.toISOString().slice(0, 10);
+    const save = () => { localStorage.setItem("habits", JSON.stringify(habits)); render(); };
+    function streak(h) {
+      let n = 0, d = new Date();
+      if (!h.days.includes(key(d))) d.setDate(d.getDate() - 1);
+      while (h.days.includes(key(d))) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+    function render() {
+      const box = document.getElementById("habits"); box.innerHTML = "";
+      habits.forEach(h => {
+        const el = document.createElement("div"); el.className = "habit";
+        el.innerHTML = `<header><strong></strong><span><span class="streak">🔥 ${streak(h)}</span> <button class="del">✕</button></span></header><div class="days"></div>`;
+        el.querySelector("strong").textContent = h.name;
+        el.querySelector(".del").onclick = () => { habits = habits.filter(x => x !== h); save(); };
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date(); d.setDate(d.getDate() - i);
+          const b = document.createElement("button"); b.textContent = d.getDate();
+          b.title = d.toDateString();
+          if (h.days.includes(key(d))) b.className = "on";
+          b.onclick = () => { const k = key(d); h.days = h.days.includes(k) ? h.days.filter(x => x !== k) : [...h.days, k]; save(); };
+          el.querySelector(".days").appendChild(b);
+        }
+        box.appendChild(el);
+      });
+    }
+    document.getElementById("form").onsubmit = e => {
+      e.preventDefault(); const n = document.getElementById("name");
+      if (n.value.trim()) { habits.push({ name: n.value.trim(), days: [] }); n.value = ""; save(); }
+    };
+    render();
+  </script>
+</body>
+</html>

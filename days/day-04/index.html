@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro timer · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#4d1f1f;--accent:#f87171}</style>
+  <style>
+    .clock { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+    .mode { text-align: center; color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .ring { height: 8px; background: #2c303a; border-radius: 4px; overflow: hidden; }
+    .ring div { height: 100%; background: var(--accent); width: 0; transition: width 1s linear; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Pomodoro</h1>
+    <p class="sub">25 minutes of focus, 5 minutes of rest. Every 4th break is 15 minutes.</p>
+    <p class="mode" id="mode">Focus</p>
+    <div class="clock" id="clock">25:00</div>
+    <div class="ring"><div id="bar"></div></div>
+    <div class="row"><button class="primary" id="start">Start</button><button id="reset">Reset</button><button id="skip">Skip</button></div>
+    <p class="muted" style="text-align:center">Sessions completed today: <strong id="done">0</strong></p>
+  </main>
+  <script>
+    const LEN = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+    let mode = "focus", left = LEN.focus, timer = null;
+    let done = Number(localStorage.getItem("pomo-" + new Date().toDateString()) || 0);
+    const $ = id => document.getElementById(id);
+    function beep() {
+      try {
+        const ctx = new AudioContext(), o = ctx.createOscillator();
+        o.connect(ctx.destination); o.frequency.value = 880; o.start(); o.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+    function draw() {
+      const m = String(Math.floor(left / 60)).padStart(2, "0"), s = String(left % 60).padStart(2, "0");
+      $("clock").textContent = m + ":" + s;
+      document.title = m + ":" + s + " · " + (mode === "focus" ? "Focus" : "Break");
+      $("mode").textContent = mode === "focus" ? "Focus" : mode === "short" ? "Short break" : "Long break";
+      $("bar").style.width = (100 - left / LEN[mode] * 100) + "%";
+      $("done").textContent = done;
+    }
+    function next() {
+      if (mode === "focus") {
+        done++; localStorage.setItem("pomo-" + new Date().toDateString(), done);
+        mode = done % 4 === 0 ? "long" : "short";
+      } else mode = "focus";
+      left = LEN[mode]; beep(); draw();
+    }
+    $("start").onclick = () => {
+      if (timer) { clearInterval(timer); timer = null; $("start").textContent = "Start"; return; }
+      $("start").textContent = "Pause";
+      timer = setInterval(() => { left--; if (left <= 0) next(); draw(); }, 1000);
+    };
+    $("reset").onclick = () => { left = LEN[mode]; draw(); };
+    $("skip").onclick = () => next();
+    draw();
+  </script>
+</body>
+</html>

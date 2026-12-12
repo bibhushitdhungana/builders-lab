@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepal quiz · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#4d1f2a;--accent:#f472b6}</style>
+  <style>
+    .opts{display:grid;gap:8px}.opts button{text-align:left;padding:14px}
+    .opts button.right{background:#065f46;border-color:#34d399}.opts button.wrong{background:#7f1d1d;border-color:#f87171}
+    .bar{height:6px;background:#2c303a;border-radius:3px}.bar div{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+    .q{font-size:1.25rem;font-weight:600}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>How well do you know Nepal?</h1>
+    <div class="bar"><div id="bar"></div></div>
+    <div id="game"></div>
+  </main>
+  <script>
+    const ALL = [
+      ["What is the capital of Nepal?", ["Kathmandu","Pokhara","Lalitpur","Biratnagar"], 0],
+      ["What is the height of Mount Everest (Sagarmatha) as measured in 2020?", ["8,848.86 m","8,611 m","8,586 m","8,516 m"], 0],
+      ["Nepal's national flower is the…", ["Rhododendron (Lali Gurans)","Lotus","Marigold","Jasmine"], 0],
+      ["What is the shape of Nepal's flag?", ["Two stacked triangles","Rectangle","Square","Circle"], 0],
+      ["Where was Gautama Buddha born?", ["Lumbini","Bodh Gaya","Kapilvastu, India","Janakpur"], 0],
+      ["Nepal's national bird is the…", ["Danphe (Himalayan monal)","Peacock","Crane","Eagle"], 0],
+      ["How many provinces does Nepal have?", ["7","5","9","14"], 0],
+      ["What is the currency of Nepal?", ["Nepalese Rupee","Taka","Ngultrum","Kyat"], 0],
+      ["Which lake is Pokhara famous for?", ["Phewa Lake","Rara Lake","Tilicho Lake","Begnas only"], 0],
+      ["Which is Nepal's largest national park?", ["Shey Phoksundo","Chitwan","Sagarmatha","Bardiya"], 0],
+      ["Nepal's national animal is the…", ["Cow","Tiger","Rhino","Yak"], 0],
+      ["Which festival is known as the festival of lights in Nepal?", ["Tihar","Dashain","Holi","Teej"], 0],
+    ];
+    const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    let qs, i, score;
+    const game = document.getElementById("game");
+    function start() { qs = shuffle(ALL).slice(0, 10); i = 0; score = 0; show(); }
+    function show() {
+      document.getElementById("bar").style.width = (i / qs.length * 100) + "%";
+      if (i === qs.length) {
+        const best = Math.max(score, Number(localStorage.getItem("quiz-best") || 0));
+        localStorage.setItem("quiz-best", best);
+        game.innerHTML = `<p class="q">You scored ${score} / ${qs.length} ${score >= 8 ? "🏆" : score >= 5 ? "👏" : "📚"}</p><p class="muted">Best: ${best}</p><button class="primary" id="again">Play again</button>`;
+        document.getElementById("again").onclick = start; return;
+      }
+      const [q, opts, ans] = qs[i];
+      const order = shuffle(opts.map((o, k) => k));
+      game.innerHTML = `<p class="muted">Question ${i + 1} of ${qs.length} · Score ${score}</p><p class="q"></p><div class="opts"></div>`;
+      game.querySelector(".q").textContent = q;
+      order.forEach(k => {
+        const b = document.createElement("button"); b.textContent = opts[k];
+        b.onclick = () => {
+          game.querySelectorAll(".opts button").forEach(x => x.disabled = true);
+          if (k === ans) { b.classList.add("right"); score++; } else {
+            b.classList.add("wrong");
+            game.querySelectorAll(".opts button")[order.indexOf(ans)].classList.add("right");
+          }
+          setTimeout(() => { i++; show(); }, 1100);
+        };
+        game.querySelector(".opts").appendChild(b);
+      });
+    }
+    start();
+  </script>
+</body>
+</html>

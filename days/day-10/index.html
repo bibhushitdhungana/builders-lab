@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown notes · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#2a1f4d;--accent:#a78bfa}</style>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <style>
+    .layout{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px;min-height:60vh}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}}
+    .notes{display:flex;flex-direction:column;gap:6px}
+    .notes button{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    .notes button.active{border-color:var(--accent)}
+    textarea{height:100%;min-height:50vh;font-family:ui-monospace,monospace;font-size:.9rem}
+    .preview{background:#1a1d24;border-radius:10px;padding:16px;overflow:auto;line-height:1.6}
+    .preview h1,.preview h2{margin:.4em 0}.preview code{background:#0f1115;padding:2px 5px;border-radius:4px}
+    .preview a{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app wide">
+    <h1>Markdown notes</h1>
+    <p class="sub">Write on the left, see it formatted on the right. Saved automatically.</p>
+    <div class="layout">
+      <div class="notes"><button class="primary" id="new">+ New note</button><div id="list" class="notes"></div><button id="del">Delete note</button></div>
+      <textarea id="editor"></textarea>
+      <div class="preview" id="preview"></div>
+    </div>
+  </main>
+  <script>
+    let notes = JSON.parse(localStorage.getItem("md-notes") || "null") ||
+      [{ id: 1, text: "# Welcome\n\nThis is **Markdown**.\n\n- Use `#` for headings\n- `**bold**` and `*italic*`\n- `[links](https://example.com)`\n\n> Notes save automatically." }];
+    let current = notes[0].id;
+    const $ = id => document.getElementById(id);
+    const note = () => notes.find(n => n.id === current);
+    const save = () => localStorage.setItem("md-notes", JSON.stringify(notes));
+    function renderList() {
+      $("list").innerHTML = "";
+      notes.forEach(n => {
+        const b = document.createElement("button");
+        b.textContent = (n.text.split("\n")[0].replace(/^#+\s*/, "") || "Untitled");
+        if (n.id === current) b.className = "active";
+        b.onclick = () => { current = n.id; load(); };
+        $("list").appendChild(b);
+      });
+    }
+    function preview() {
+      const html = window.marked ? marked.parse(note().text) : note().text;
+      $("preview").innerHTML = window.DOMPurify ? DOMPurify.sanitize(html) : html.replace(/</g, "&lt;");
+    }
+    function load() { $("editor").value = note().text; preview(); renderList(); }
+    $("editor").oninput = () => { note().text = $("editor").value; save(); preview(); renderList(); };
+    $("new").onclick = () => { const n = { id: Date.now(), text: "# New note\n\n" }; notes.unshift(n); current = n.id; save(); load(); };
+    $("del").onclick = () => { if (notes.length < 2) return; notes = notes.filter(n => n.id !== current); current = notes[0].id; save(); load(); };
+    load();
+  </script>
+</body>
+</html>

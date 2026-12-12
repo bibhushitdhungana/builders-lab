@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense tracker · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#3b2a12;--accent:#f59e0b}</style>
+  <style>
+    .total{font-size:2rem;font-weight:800}
+    ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+    li{display:flex;gap:10px;background:#1a1d24;padding:10px;border-radius:8px;font-size:.92rem}
+    li span:first-child{flex:1} li button{padding:2px 8px}
+    canvas{width:100%;height:auto}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Expense tracker</h1>
+    <form id="form" class="row">
+      <input id="what" placeholder="What for?" required style="flex:3">
+      <input id="amt" type="number" placeholder="Rs" min="0" step="any" required>
+      <select id="cat"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Fun</option><option>Other</option></select>
+      <button class="primary" style="flex:0 0 auto">Add</button>
+    </form>
+    <div class="panel"><span class="muted">Spent this month</span><div class="total" id="total">Rs 0</div></div>
+    <canvas id="chart" width="500" height="220"></canvas>
+    <ul id="list"></ul>
+  </main>
+  <script>
+    const COLORS = { Food:"#f59e0b", Transport:"#38bdf8", Shopping:"#a78bfa", Bills:"#f87171", Fun:"#34d399", Other:"#9aa0aa" };
+    let items = JSON.parse(localStorage.getItem("expenses") || "[]");
+    const $ = id => document.getElementById(id);
+    const month = new Date().toISOString().slice(0, 7);
+    function render() {
+      const mine = items.filter(i => i.date.startsWith(month));
+      $("total").textContent = "Rs " + mine.reduce((s, i) => s + i.amt, 0).toLocaleString();
+      $("list").innerHTML = "";
+      items.slice().reverse().forEach(i => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${i.what.replace(/</g,"&lt;")}</span><span style="color:${COLORS[i.cat]}">${i.cat}</span><span>Rs ${i.amt.toLocaleString()}</span>`;
+        const b = document.createElement("button"); b.textContent = "✕";
+        b.onclick = () => { items = items.filter(x => x !== i); save(); };
+        li.appendChild(b); $("list").appendChild(li);
+      });
+      // Bar chart by category
+      const ctx = $("chart").getContext("2d"), W = 500, H = 220;
+      ctx.clearRect(0, 0, W, H);
+      const cats = Object.keys(COLORS), sums = cats.map(c => mine.filter(i => i.cat === c).reduce((s, i) => s + i.amt, 0));
+      const max = Math.max(...sums, 1), bw = W / cats.length;
+      cats.forEach((c, k) => {
+        const h = sums[k] / max * (H - 50);
+        ctx.fillStyle = COLORS[c]; ctx.fillRect(k * bw + 12, H - 24 - h, bw - 24, h);
+        ctx.fillStyle = "#9aa0aa"; ctx.font = "12px system-ui"; ctx.textAlign = "center";
+        ctx.fillText(c, k * bw + bw / 2, H - 8);
+        if (sums[k]) { ctx.fillStyle = "#fff"; ctx.fillText(sums[k].toLocaleString(), k * bw + bw / 2, H - 30 - h); }
+      });
+    }
+    function save() { localStorage.setItem("expenses", JSON.stringify(items)); render(); }
+    $("form").onsubmit = e => {
+      e.preventDefault();
+      items.push({ what: $("what").value, amt: parseFloat($("amt").value), cat: $("cat").value, date: new Date().toISOString() });
+      $("what").value = ""; $("amt").value = ""; save();
+    };
+    render();
+  </script>
+</body>
+</html>

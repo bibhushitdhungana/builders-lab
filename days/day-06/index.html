@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#1f2f4d;--accent:#38bdf8}</style>
+  <style>
+    .now { display: flex; align-items: center; gap: 16px; }
+    .now .icon { font-size: 4rem; } .now .temp { font-size: 3rem; font-weight: 800; }
+    .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+    .days div { background: #1a1d24; border-radius: 10px; padding: 10px; text-align: center; font-size: .9rem; }
+    .days .i { font-size: 1.6rem; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Weather</h1>
+    <form id="form" class="row"><input id="city" value="Kathmandu" style="flex:4"><button class="primary">Search</button></form>
+    <div id="out" class="muted">Loading…</div>
+    <p class="muted">Data: Open-Meteo</p>
+  </main>
+  <script>
+    const ICONS = { 0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️",96:"⛈️",99:"⛈️" };
+    const icon = c => ICONS[c] || "🌡️";
+    async function show(city) {
+      const out = document.getElementById("out");
+      out.innerHTML = "Loading…";
+      try {
+        const geo = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=1&name=${encodeURIComponent(city)}`)).json();
+        if (!geo.results) { out.textContent = "City not found."; return; }
+        const p = geo.results[0];
+        const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`)).json();
+        const c = w.current;
+        out.innerHTML = `
+          <div class="now"><span class="icon">${icon(c.weather_code)}</span>
+            <div><div class="temp">${Math.round(c.temperature_2m)}°C</div>
+            <div>${p.name}, ${p.country}</div>
+            <div class="muted">Humidity ${c.relative_humidity_2m}% · Wind ${c.wind_speed_10m} km/h</div></div></div>
+          <div class="days" style="margin-top:16px">${w.daily.time.map((d, i) => `
+            <div><div>${new Date(d).toLocaleDateString(undefined, { weekday: "short" })}</div>
+            <div class="i">${icon(w.daily.weather_code[i])}</div>
+            <div>${Math.round(w.daily.temperature_2m_max[i])}° / ${Math.round(w.daily.temperature_2m_min[i])}°</div></div>`).join("")}</div>`;
+        out.className = "";
+      } catch (e) { out.textContent = "Couldn't load the weather. Try again."; }
+    }
+    document.getElementById("form").onsubmit = e => { e.preventDefault(); show(document.getElementById("city").value); };
+    show("Kathmandu");
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency converter · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#1f3a4d;--accent:#60a5fa}</style>
+  <style>.result { font-size: 2rem; font-weight: 700; } .swap { flex: 0 0 auto; }</style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Currency converter</h1>
+    <p class="sub">Live exchange rates, updated daily.</p>
+    <label>Amount <input id="amount" type="number" value="1000" min="0" step="any"></label>
+    <div class="row">
+      <label>From <select id="from"></select></label>
+      <button class="swap" id="swap" title="Swap">⇄</button>
+      <label>To <select id="to"></select></label>
+    </div>
+    <div class="panel"><div class="result" id="result">…</div><p class="muted" id="rate"></p></div>
+    <p class="muted" id="updated"></p>
+  </main>
+  <script>
+    const POPULAR = ["NPR","USD","INR","EUR","GBP","AUD","CAD","JPY","CNY","AED","QAR","SAR","KRW","MYR"];
+    const $ = id => document.getElementById(id);
+    let rates = null;
+    async function load() {
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
+        rates = data.rates;
+        $("updated").textContent = "Rates updated " + new Date(data.time_last_update_utc).toLocaleString() + " · source: open.er-api.com";
+        const codes = [...POPULAR, ...Object.keys(rates).filter(c => !POPULAR.includes(c)).sort()];
+        for (const sel of [$("from"), $("to")]) sel.innerHTML = codes.map(c => `<option>${c}</option>`).join("");
+        $("from").value = "USD"; $("to").value = "NPR";
+        convert();
+      } catch (e) {
+        $("result").textContent = "Couldn't load rates. Check your connection.";
+      }
+    }
+    function convert() {
+      if (!rates) return;
+      const amt = parseFloat($("amount").value) || 0, f = $("from").value, t = $("to").value;
+      const rate = rates[t] / rates[f];
+      $("result").textContent = (amt * rate).toLocaleString(undefined, { maximumFractionDigits: 2 }) + " " + t;
+      $("rate").textContent = `1 ${f} = ${rate.toFixed(4)} ${t}`;
+    }
+    ["amount","from","to"].forEach(id => $(id).addEventListener("input", convert));
+    $("swap").onclick = () => { [$("from").value, $("to").value] = [$("to").value, $("from").value]; convert(); };
+    load();
+  </script>
+</body>
+</html>
