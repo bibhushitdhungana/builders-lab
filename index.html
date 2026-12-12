@@ -4,21 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Builder's Lab · 30 builds in 30 days</title>
+  <meta name="description" content="Bibhushit Dhungana builds one thing every day for 30 days: sites, tools, games, automations and AI.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Builder's Lab</h1>
+    <div class="top"><h1>Builder's Lab</h1><button id="theme" title="Switch light/dark">🌙</button></div>
     <p>One new build every day for 30 days: sites, tools, games, automations and AI.</p>
+    <div id="live" class="live" hidden></div>
     <p class="progress"><span id="done-count">0</span> / 30 builds shipped</p>
     <div class="bar"><div id="bar-fill"></div></div>
+    <div class="controls">
+      <input id="search" placeholder="Search builds…" autocomplete="off">
+      <div id="filters" class="filters"></div>
+    </div>
   </header>
 
   <main id="grid"></main>
 
-  <footer>Built by Bibhushit Dhungana, one day at a time.</footer>
+  <footer>Built by Bibhushit Dhungana, one day at a time · <a href="days/day-30/">Read the 30-day review</a></footer>
 
-  <!-- The list of builds lives in projects.js. Add one line there each day. -->
   <script src="projects.js"></script>
   <script src="hub.js"></script>
 </body>

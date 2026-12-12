@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily digest · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#1f2f4d;--accent:#38bdf8}</style>
+  <style>ol{padding-left:20px;line-height:1.7}ol a{color:#fff}ol a:hover{color:var(--accent)}.big{font-size:2.4rem;font-weight:800}</style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Daily digest</h1>
+    <p class="sub">An automation: every morning at 5:30 AM, a robot on GitHub fetches Kathmandu's weather and the top tech news and saves it here. No one has to press anything.</p>
+    <div class="panel" id="weather">Waiting for the first run…</div>
+    <h2 style="font-size:1.1rem">Top tech stories</h2>
+    <ol id="news"></ol>
+    <p class="muted" id="when"></p>
+  </main>
+  <script>
+    const ICONS = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",61:"🌧️",63:"🌧️",80:"🌦️",95:"⛈️"};
+    fetch("digest.json?" + Date.now()).then(r => r.json()).then(d => {
+      if (!d.generated) return;
+      const w = d.weather;
+      if (w) document.getElementById("weather").innerHTML = `<div class="big">${ICONS[w.code] || "🌡️"} ${Math.round(w.now)}°C</div>Kathmandu today: ${Math.round(w.min)}° to ${Math.round(w.max)}°, ${w.rain}% chance of rain`;
+      document.getElementById("news").innerHTML = d.news.map(n => `<li><a href="${n.url}" target="_blank" rel="noopener"></a> <span class="muted">${n.score} pts</span></li>`).join("");
+      document.querySelectorAll("#news a").forEach((a, i) => a.textContent = d.news[i].title);
+      document.getElementById("when").textContent = "Last updated " + new Date(d.generated).toLocaleString();
+    }).catch(() => {});
+  </script>
+</body>
+</html>

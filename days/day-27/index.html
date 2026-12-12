@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel art studio · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#2a1f4d;--accent:#a78bfa}</style>
+  <style>
+    #grid{display:grid;grid-template-columns:repeat(16,1fr);width:100%;max-width:480px;aspect-ratio:1;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;touch-action:none;user-select:none}
+    #grid div{border:1px solid rgba(0,0,0,.05)}
+    .palette{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+    .palette button{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid transparent}
+    .palette button.active{border-color:#fff;transform:scale(1.15)}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Pixel art studio</h1>
+    <p class="sub">Click or drag to paint. Your drawing is saved automatically.</p>
+    <div class="palette" id="palette"></div>
+    <div id="grid"></div>
+    <div class="row"><button id="eraser">Eraser</button><button id="fill">Fill all</button><button id="clear">Clear</button><button class="primary" id="png">Download PNG</button></div>
+  </main>
+  <script>
+    const N = 16, COLORS = ["#111827","#ffffff","#ef4444","#f97316","#facc15","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899","#a16207","#9ca3af"];
+    let color = COLORS[0], painting = false;
+    let pixels = JSON.parse(localStorage.getItem("pixel-art") || "null") || Array(N * N).fill("#ffffff");
+    const grid = document.getElementById("grid"), save = () => localStorage.setItem("pixel-art", JSON.stringify(pixels));
+    COLORS.forEach((c, k) => {
+      const b = document.createElement("button"); b.style.background = c; if (!k) b.className = "active";
+      b.onclick = () => { color = c; document.querySelectorAll(".palette button").forEach(x => x.classList.remove("active")); b.classList.add("active"); };
+      document.getElementById("palette").appendChild(b);
+    });
+    pixels.forEach((c, i) => { const d = document.createElement("div"); d.style.background = c; d.dataset.i = i; grid.appendChild(d); });
+    function paint(el) { if (!el || el.dataset.i === undefined) return; pixels[el.dataset.i] = color; el.style.background = color; }
+    grid.addEventListener("pointerdown", e => { painting = true; paint(e.target); });
+    grid.addEventListener("pointermove", e => { if (painting) paint(document.elementFromPoint(e.clientX, e.clientY)); });
+    addEventListener("pointerup", () => { if (painting) { painting = false; save(); } });
+    document.getElementById("eraser").onclick = () => color = "#ffffff";
+    document.getElementById("fill").onclick = () => { pixels.fill(color); [...grid.children].forEach(d => d.style.background = color); save(); };
+    document.getElementById("clear").onclick = () => { pixels.fill("#ffffff"); [...grid.children].forEach(d => d.style.background = "#ffffff"); save(); };
+    document.getElementById("png").onclick = () => {
+      const c = document.createElement("canvas"), S = 32; c.width = c.height = N * S;
+      const ctx = c.getContext("2d"); pixels.forEach((p, i) => { ctx.fillStyle = p; ctx.fillRect((i % N) * S, Math.floor(i / N) * S, S, S); });
+      const a = document.createElement("a"); a.download = "pixel-art.png"; a.href = c.toDataURL(); a.click();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice maker · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#1f3a4d;--accent:#38bdf8}</style>
+  <style>
+    .items .row{margin-bottom:6px}.items input{padding:8px}
+    #invoice{background:#fff;color:#111;border-radius:10px;padding:32px;font-size:.92rem}
+    #invoice h2{font-size:1.6rem;margin-bottom:4px}#invoice table{width:100%;border-collapse:collapse;margin:20px 0}
+    #invoice th,#invoice td{text-align:left;padding:8px;border-bottom:1px solid #ddd}#invoice td:last-child,#invoice th:last-child{text-align:right}
+    .tot{text-align:right;line-height:1.8}.tot b{font-size:1.2rem}
+    @media print{body{background:#fff;padding:0}body *{visibility:hidden}#invoice,#invoice *{visibility:visible}#invoice{position:absolute;left:0;top:0;width:100%}}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app wide">
+    <h1>Invoice maker</h1>
+    <p class="sub">Fill it in, then click "Save as PDF" and choose "Save as PDF" as the printer.</p>
+    <div class="row"><label>From (your name/business)<input id="from" value="Bibhushit Dhungana"></label><label>Bill to<input id="to" placeholder="Client name"></label></div>
+    <div class="row"><label>Invoice #<input id="num" value="INV-001"></label><label>Date<input id="date" type="date"></label><label>VAT %<input id="vat" type="number" value="13"></label></div>
+    <div class="items" id="items"></div>
+    <div class="row"><button id="add">+ Add item</button><button class="primary" id="print">Save as PDF</button></div>
+    <div id="invoice"></div>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    $("date").valueAsDate = new Date();
+    let items = [{ d: "Website design", q: 1, p: 15000 }];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function drawItems() {
+      $("items").innerHTML = "";
+      items.forEach((it, k) => {
+        const r = document.createElement("div"); r.className = "row";
+        r.innerHTML = `<input value="${esc(it.d)}" placeholder="Description" style="flex:4"><input type="number" value="${it.q}" min="0" placeholder="Qty"><input type="number" value="${it.p}" min="0" placeholder="Rate (Rs)"><button style="flex:0 0 auto">✕</button>`;
+        const [d, q, p] = r.querySelectorAll("input");
+        d.oninput = () => { it.d = d.value; drawInvoice(); };
+        q.oninput = () => { it.q = +q.value; drawInvoice(); };
+        p.oninput = () => { it.p = +p.value; drawInvoice(); };
+        r.querySelector("button").onclick = () => { items.splice(k, 1); drawItems(); };
+        $("items").appendChild(r);
+      });
+      drawInvoice();
+    }
+    const rs = n => "Rs " + n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    function drawInvoice() {
+      const sub = items.reduce((s, i) => s + i.q * i.p, 0), vat = sub * (+$("vat").value || 0) / 100;
+      $("invoice").innerHTML = `
+        <div style="display:flex;justify-content:space-between"><div><h2>INVOICE</h2>${esc($("num").value)}<br>${esc($("date").value)}</div>
+        <div style="text-align:right"><b>${esc($("from").value)}</b></div></div>
+        <p style="margin-top:20px"><b>Bill to:</b> ${esc($("to").value || "—")}</p>
+        <table><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+        ${items.map(i => `<tr><td>${esc(i.d)}</td><td>${i.q}</td><td>${rs(i.p)}</td><td>${rs(i.q * i.p)}</td></tr>`).join("")}</table>
+        <div class="tot">Subtotal: ${rs(sub)}<br>VAT (${+$("vat").value || 0}%): ${rs(vat)}<br><b>Total: ${rs(sub + vat)}</b></div>
+        <p style="margin-top:30px;color:#666">Thank you for your business!</p>`;
+    }
+    ["from", "to", "num", "date", "vat"].forEach(id => $(id).addEventListener("input", drawInvoice));
+    $("add").onclick = () => { items.push({ d: "", q: 1, p: 0 }); drawItems(); };
+    $("print").onclick = () => window.print();
+    drawItems();
+  </script>
+</body>
+</html>

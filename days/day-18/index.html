@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python file organizer · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#1f3a4d;--accent:#facc15}</style>
+  <style>pre{background:#0b0d10;border-radius:10px;padding:14px;overflow:auto;font-size:.8rem;max-height:420px}ol{line-height:1.8;padding-left:20px}code{background:#1a1d24;padding:2px 6px;border-radius:4px}</style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app wide">
+    <h1>Python file organizer</h1>
+    <p class="sub">My first Python script. It tidies a messy folder like Downloads into Images, Documents, Videos and more. It never overwrites a file.</p>
+    <a href="organize.py" download><button class="primary" style="width:100%">Download organize.py</button></a>
+    <ol>
+      <li>Install Python from <a href="https://www.python.org/downloads/" style="color:var(--accent)">python.org</a> and tick <b>Add Python to PATH</b>.</li>
+      <li>Open a terminal in the folder where you saved the file.</li>
+      <li>Preview first: <code>python organize.py "C:\Users\you\Downloads" --dry-run</code></li>
+      <li>Run it for real: <code>python organize.py "C:\Users\you\Downloads"</code></li>
+    </ol>
+    <pre id="code">Loading…</pre>
+  </main>
+  <script>fetch("organize.py").then(r => r.text()).then(t => document.getElementById("code").textContent = t).catch(() => {});</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#123d3a;--accent:#34d399}</style>
+  <style>
+    canvas{width:100%;max-width:400px;aspect-ratio:1;background:#0b0d10;border-radius:12px;display:block;margin:0 auto;touch-action:none}
+    .pad{display:grid;grid-template-columns:repeat(3,60px);gap:6px;justify-content:center}
+    .pad button{height:50px;font-size:1.2rem}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Snake</h1>
+    <div class="row muted"><span>Score: <b id="score">0</b></span><span>Best: <b id="best">0</b></span></div>
+    <canvas id="c" width="400" height="400"></canvas>
+    <p class="muted" style="text-align:center">Arrow keys or WASD. Space to start or pause. On phone, swipe or use the buttons.</p>
+    <div class="pad"><span></span><button data-d="up">▲</button><span></span><button data-d="left">◀</button><button data-d="start">⏯</button><button data-d="right">▶</button><span></span><button data-d="down">▼</button><span></span></div>
+  </main>
+  <script>
+    const N = 20, S = 20, ctx = document.getElementById("c").getContext("2d");
+    const DIRS = { up: [0,-1], down: [0,1], left: [-1,0], right: [1,0] };
+    let snake, dir, nextDir, food, score, loop = null, over = false;
+    const best = () => Number(localStorage.getItem("snake-best") || 0);
+    document.getElementById("best").textContent = best();
+    function reset() { snake = [[10,10],[9,10],[8,10]]; dir = nextDir = DIRS.right; score = 0; over = false; placeFood(); draw(); document.getElementById("score").textContent = 0; }
+    function placeFood() { do { food = [Math.floor(Math.random()*N), Math.floor(Math.random()*N)]; } while (snake.some(s => s[0]===food[0] && s[1]===food[1])); }
+    function step() {
+      dir = nextDir;
+      const head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+      if (head[0]<0||head[1]<0||head[0]>=N||head[1]>=N||snake.some(s=>s[0]===head[0]&&s[1]===head[1])) return end();
+      snake.unshift(head);
+      if (head[0]===food[0] && head[1]===food[1]) { score++; document.getElementById("score").textContent = score; placeFood(); }
+      else snake.pop();
+      draw();
+    }
+    function end() {
+      clearInterval(loop); loop = null; over = true;
+      if (score > best()) { localStorage.setItem("snake-best", score); document.getElementById("best").textContent = score; }
+      draw(); ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(0,0,400,400);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 28px system-ui"; ctx.textAlign = "center";
+      ctx.fillText("Game over · " + score, 200, 190); ctx.font = "16px system-ui"; ctx.fillText("Press space or ⏯ to play again", 200, 225);
+    }
+    function draw() {
+      ctx.clearRect(0,0,400,400);
+      ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(food[0]*S+S/2, food[1]*S+S/2, S/2-2, 0, 7); ctx.fill();
+      snake.forEach((s,i) => { ctx.fillStyle = i ? "#34d399" : "#a7f3d0"; ctx.fillRect(s[0]*S+1, s[1]*S+1, S-2, S-2); });
+    }
+    function toggle() { if (over) reset(); if (loop) { clearInterval(loop); loop = null; } else loop = setInterval(step, 110); }
+    function turn(d) { const v = DIRS[d]; if (v && !(v[0] === -dir[0] && v[1] === -dir[1])) nextDir = v; if (!loop && !over) toggle(); }
+    const KEYS = { ArrowUp:"up", w:"up", ArrowDown:"down", s:"down", ArrowLeft:"left", a:"left", ArrowRight:"right", d:"right" };
+    addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); toggle(); } else if (KEYS[e.key]) { e.preventDefault(); turn(KEYS[e.key]); } });
+    document.querySelectorAll(".pad button").forEach(b => b.onclick = () => b.dataset.d === "start" ? toggle() : turn(b.dataset.d));
+    let tx, ty; const cv = document.getElementById("c");
+    cv.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; });
+    cv.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up")); });
+    reset();
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask about Bibhushit · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#3b2a12;--accent:#f59e0b}</style>
+  <style>
+    #chat{display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:55vh;overflow:auto}
+    .msg{padding:10px 14px;border-radius:14px;max-width:85%;line-height:1.5;white-space:pre-wrap}
+    .me{align-self:flex-end;background:var(--accent);color:#111}.bot{align-self:flex-start;background:#1a1d24}
+    .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font-size:.8rem;padding:6px 10px}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Ask about Bibhushit</h1>
+    <p class="sub">A chatbot that knows about me and this 30-day challenge.</p>
+    <div id="key"></div>
+    <div id="chat"><div class="msg bot">Hi! Ask me anything about Bibhushit or Builder's Lab.</div></div>
+    <div class="chips"><button>Who is Bibhushit?</button><button>What has he built?</button><button>Why 30 days?</button></div>
+    <form id="form" class="row"><input id="q" placeholder="Type a question…" style="flex:4" autocomplete="off"><button class="primary">Send</button></form>
+  </main>
+  <script type="module">
+    import { client, BASE, mountKeyBox } from "../ai/claude.js";
+    mountKeyBox(document.getElementById("key"));
+    const SYSTEM = `You are a friendly assistant on Bibhushit Dhungana's portfolio site, "Builder's Lab".
+Facts you know:
+- Bibhushit Dhungana is a BSc IT student from Nepal who is creative and into design and making things.
+- He started Builder's Lab: one build every day for 30 days, to push today's tech and see how far it has come.
+- He started with no coding experience and built everything with AI help.
+- Builds include: an about-me page, bill splitter, to-do list, pomodoro timer, currency converter, weather app, expense tracker, habit tracker, markdown notes, a Nepal quiz, a coffee shop landing page, password and QR generator, memory game, snake, typing test, a Python file organizer, a daily digest automation, a price watcher, AI writing helper, AI flashcards, this chatbot, an invoice maker, a link-in-bio builder, a pixel art studio and a photo filter studio.
+Answer in 1 to 3 short sentences. If you don't know something about him, say so and don't make it up.`;
+    const history = [];
+    const chat = document.getElementById("chat");
+    function bubble(cls, text) { const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+    async function ask(q) {
+      if (!q.trim()) return;
+      bubble("me", q); history.push({ role: "user", content: q });
+      const out = bubble("bot", "…");
+      try {
+        const stream = client().beta.messages.stream({ ...BASE, max_tokens: 64000, output_config: { effort: "low" }, system: SYSTEM, messages: history });
+        let text = "";
+        stream.on("text", t => { text += t; out.textContent = text; chat.scrollTop = chat.scrollHeight; });
+        const final = await stream.finalMessage();
+        if (final.stop_reason === "refusal") out.textContent = "Sorry, I can't help with that.";
+        history.push({ role: "assistant", content: final.content });
+      } catch (e) { out.textContent = "Error: " + e.message; history.pop(); }
+    }
+    document.getElementById("form").onsubmit = e => { e.preventDefault(); const q = document.getElementById("q"); ask(q.value); q.value = ""; };
+    document.querySelectorAll(".chips button").forEach(b => b.onclick = () => ask(b.textContent));
+  </script>
+</body>
+</html>

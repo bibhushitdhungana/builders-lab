@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link-in-bio builder · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#4d1f2a;--accent:#f472b6}</style>
+  <style>
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:20px}@media(max-width:760px){.layout{grid-template-columns:1fr}}
+    .phone{border-radius:28px;padding:28px 18px;min-height:520px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+    .phone .avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;background:rgba(255,255,255,.2)}
+    .phone a{display:block;width:100%;padding:12px;border-radius:12px;text-decoration:none;font-weight:600}
+    .links .row{margin-bottom:6px}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app wide">
+    <h1>Link-in-bio builder</h1>
+    <p class="sub">Make a mini page with all your links, then share it with one URL. Everything is stored in the link itself, so there's no sign-up.</p>
+    <div class="layout">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="row"><label>Emoji<input id="emoji" value="🚀" maxlength="4"></label><label style="flex:3">Name<input id="name" value="Bibhushit Dhungana"></label></div>
+        <label>Bio<input id="bio" value="BSc IT student · building 30 things in 30 days"></label>
+        <label>Theme<select id="theme"><option value="0">Midnight</option><option value="1">Sunset</option><option value="2">Forest</option><option value="3">Paper</option></select></label>
+        <div class="links" id="links"></div>
+        <button id="add">+ Add link</button>
+        <button class="primary" id="share">Copy my share link</button>
+        <p class="muted" id="msg"></p>
+      </div>
+      <div class="phone" id="phone"></div>
+    </div>
+  </main>
+  <script>
+    const THEMES = [["#0f1115","#fff","#1f2937","#fff"],["linear-gradient(160deg,#f97316,#db2777)","#fff","rgba(255,255,255,.95)","#9d174d"],["linear-gradient(160deg,#064e3b,#065f46)","#fff","#34d399","#064e3b"],["#fbf6ef","#2b1d14","#2b1d14","#fbf6ef"]];
+    const $ = id => document.getElementById(id);
+    let data = { e: "🚀", n: "Bibhushit Dhungana", b: "BSc IT student · building 30 things in 30 days", t: 0,
+      l: [["Builder's Lab", "https://bibhushitdhungana.github.io/builders-lab/"], ["GitHub", "https://github.com/bibhushitdhungana"]] };
+    const viewMode = location.hash.length > 1;
+    if (viewMode) { try { data = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); } catch (e) {} }
+    const safe = u => /^https?:\/\//i.test(u) ? u : "https://" + u.replace(/^[a-z]+:/i, "");
+    function preview() {
+      const [bg, fg, btn, btnFg] = THEMES[data.t] || THEMES[0];
+      const p = $("phone"); p.style.background = bg; p.style.color = fg; p.innerHTML = "";
+      const av = document.createElement("div"); av.className = "avatar"; av.textContent = data.e;
+      const h = document.createElement("h2"); h.textContent = data.n;
+      const b = document.createElement("p"); b.textContent = data.b; b.style.opacity = .8;
+      p.append(av, h, b);
+      data.l.filter(l => l[0] && l[1]).forEach(([label, url]) => {
+        const a = document.createElement("a"); a.textContent = label; a.href = safe(url); a.target = "_blank"; a.rel = "noopener";
+        a.style.background = btn; a.style.color = btnFg; p.appendChild(a);
+      });
+    }
+    function drawLinks() {
+      $("links").innerHTML = "";
+      data.l.forEach((l, k) => {
+        const r = document.createElement("div"); r.className = "row";
+        r.innerHTML = `<input placeholder="Label"><input placeholder="https://…" style="flex:2"><button style="flex:0 0 auto">✕</button>`;
+        const [a, b] = r.querySelectorAll("input"); a.value = l[0]; b.value = l[1];
+        a.oninput = () => { l[0] = a.value; preview(); }; b.oninput = () => { l[1] = b.value; preview(); };
+        r.querySelector("button").onclick = () => { data.l.splice(k, 1); drawLinks(); };
+        $("links").appendChild(r);
+      });
+      preview();
+    }
+    if (viewMode) {
+      document.querySelector(".layout").style.gridTemplateColumns = "1fr";
+      document.querySelector(".layout > div").style.display = "none";
+      document.querySelector("h1").textContent = data.n; document.querySelector(".sub").innerHTML = '<a href="./" style="color:var(--accent)">Make your own →</a>';
+      preview();
+    } else {
+      $("emoji").value = data.e; $("name").value = data.n; $("bio").value = data.b; $("theme").value = data.t;
+      [["emoji","e"],["name","n"],["bio","b"]].forEach(([id, k]) => $(id).oninput = () => { data[k] = $(id).value; preview(); });
+      $("theme").oninput = () => { data.t = +$("theme").value; preview(); };
+      $("add").onclick = () => { data.l.push(["", ""]); drawLinks(); };
+      $("share").onclick = () => {
+        const url = location.href.split("#")[0] + "#" + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        navigator.clipboard.writeText(url).then(() => $("msg").textContent = "Copied! Paste it in your Instagram or TikTok bio.", () => $("msg").textContent = url);
+      };
+      drawLinks();
+    }
+  </script>
+</body>
+</html>

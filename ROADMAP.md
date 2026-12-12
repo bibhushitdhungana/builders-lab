@@ -55,8 +55,8 @@ One build per day, all linked from one hub site. Each build lives in its own fol
 | 24 | Chatbot about you, for your portfolio | AI tool | Chat UI, context |
 | 25 | Small business tool: invoice maker (PDF) | Tool | Forms, PDF export |
 | 26 | Link-in-bio page builder | Tool | Templates, sharing |
-| 27 | Your own pick (redo a favorite, bigger) | Any | Independent building |
-| 28 | Your own pick | Any | Independent building |
+| 27 | Pixel art studio | Game | Drawing on a grid |
+| 28 | Photo filter studio | Tool | Image processing on canvas |
 | 29 | Hub polish: search, filters, dark mode | Polish | Refactoring |
 | 30 | Launch: final write-up of all 30 days, share it | Portfolio | Presenting your work |
 

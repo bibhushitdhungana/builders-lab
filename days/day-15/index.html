@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory game · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#2a1f4d;--accent:#a78bfa}</style>
+  <style>
+    .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .card{aspect-ratio:1;font-size:2.2rem;border-radius:12px;background:#1a1d24;display:grid;place-items:center;cursor:pointer;transition:transform .3s,background .3s;user-select:none}
+    .card.hidden{background:linear-gradient(135deg,#a78bfa,#6d28d9);color:transparent}
+    .card.matched{opacity:.4;cursor:default}
+    .card:not(.matched):hover{transform:scale(1.04)}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Memory match</h1>
+    <div class="row muted"><span>Moves: <b id="moves">0</b></span><span>Time: <b id="time">0</b>s</span><span>Best: <b id="best">–</b></span><button id="restart" style="flex:0 0 auto">Restart</button></div>
+    <div class="board" id="board"></div>
+    <p id="msg" style="text-align:center;min-height:1.2em"></p>
+  </main>
+  <script>
+    const EMOJI = ["🏔️","🐯","🦏","🌸","🛕","🥟","🪁","🐘"];
+    let first = null, lock = false, moves = 0, found = 0, t = 0, timer = null;
+    const $ = id => document.getElementById(id);
+    $("best").textContent = localStorage.getItem("memory-best") || "–";
+    function start() {
+      clearInterval(timer); timer = null; first = null; lock = false; moves = found = t = 0;
+      $("moves").textContent = 0; $("time").textContent = 0; $("msg").textContent = "";
+      const deck = [...EMOJI, ...EMOJI].sort(() => Math.random() - .5);
+      $("board").innerHTML = "";
+      deck.forEach(e => {
+        const c = document.createElement("div"); c.className = "card hidden"; c.textContent = e;
+        c.onclick = () => flip(c); $("board").appendChild(c);
+      });
+    }
+    function flip(c) {
+      if (lock || !c.classList.contains("hidden")) return;
+      if (!timer) timer = setInterval(() => $("time").textContent = ++t, 1000);
+      c.classList.remove("hidden");
+      if (!first) { first = c; return; }
+      $("moves").textContent = ++moves;
+      if (first.textContent === c.textContent) {
+        first.classList.add("matched"); c.classList.add("matched"); first = null;
+        if (++found === EMOJI.length) {
+          clearInterval(timer);
+          const best = Math.min(moves, Number(localStorage.getItem("memory-best") || Infinity));
+          localStorage.setItem("memory-best", best); $("best").textContent = best;
+          $("msg").textContent = `🎉 Done in ${moves} moves and ${t} seconds!`;
+        }
+      } else {
+        lock = true;
+        setTimeout(() => { first.classList.add("hidden"); c.classList.add("hidden"); first = null; lock = false; }, 800);
+      }
+    }
+    $("restart").onclick = start; start();
+  </script>
+</body>
+</html>

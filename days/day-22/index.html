@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI writing helper · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#2a1f4d;--accent:#a78bfa}</style>
+  <style>.out{white-space:pre-wrap;line-height:1.6;min-height:80px}.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.modes button.active{border-color:var(--accent);color:var(--accent)}</style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>AI writing helper</h1>
+    <p class="sub">Paste any text and let Claude summarize, rewrite, fix or translate it.</p>
+    <div id="key"></div>
+    <textarea id="input" placeholder="Paste your text here…"></textarea>
+    <div class="modes" id="modes">
+      <button data-p="Summarize this in 3 short bullet points." class="active">Summarize</button>
+      <button data-p="Rewrite this to sound clear and professional.">Professional</button>
+      <button data-p="Rewrite this to sound casual and friendly.">Casual</button>
+      <button data-p="Fix grammar and spelling only. Keep everything else the same.">Fix grammar</button>
+      <button data-p="Translate this into Nepali (Devanagari script).">To Nepali</button>
+      <button data-p="Translate this into English.">To English</button>
+    </div>
+    <button class="primary" id="go">Go</button>
+    <div class="panel out" id="out">The result appears here.</div>
+    <button id="copy">Copy result</button>
+  </main>
+  <script type="module">
+    import { client, BASE, textOf, mountKeyBox } from "../ai/claude.js";
+    mountKeyBox(document.getElementById("key"));
+    let instruction = document.querySelector("#modes .active").dataset.p;
+    document.querySelectorAll("#modes button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#modes button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); instruction = b.dataset.p;
+    });
+    const out = document.getElementById("out");
+    document.getElementById("go").onclick = async () => {
+      const text = document.getElementById("input").value.trim();
+      if (!text) return;
+      out.textContent = "Thinking…";
+      try {
+        const res = await client().beta.messages.create({
+          ...BASE, max_tokens: 16000, output_config: { effort: "low" },
+          system: "You are a writing assistant. Reply with only the transformed text, no preamble.",
+          messages: [{ role: "user", content: `${instruction}\n\n<text>\n${text}\n</text>` }],
+        });
+        out.textContent = textOf(res);
+      } catch (e) { out.textContent = "Error: " + e.message; }
+    };
+    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(out.textContent);
+  </script>
+</body>
+</html>

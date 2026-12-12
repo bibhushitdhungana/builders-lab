@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo filter studio · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#3b2a12;--accent:#f59e0b}</style>
+  <style>
+    canvas{max-width:100%;border-radius:10px;display:block;margin:0 auto;background:#1a1d24}
+    .presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+    input[type=range]{padding:0}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Photo filter studio</h1>
+    <p class="sub">Open a photo, add a filter, download it. Your photo never leaves your device.</p>
+    <input type="file" id="file" accept="image/*">
+    <canvas id="c" width="600" height="400"></canvas>
+    <div class="presets" id="presets"></div>
+    <label>Brightness <input type="range" id="brightness" min="50" max="150" value="100"></label>
+    <label>Contrast <input type="range" id="contrast" min="50" max="150" value="100"></label>
+    <label>Saturation <input type="range" id="saturate" min="0" max="200" value="100"></label>
+    <label>Warmth <input type="range" id="sepia" min="0" max="100" value="0"></label>
+    <label>Blur <input type="range" id="blur" min="0" max="10" value="0"></label>
+    <button class="primary" id="dl">Download photo</button>
+  </main>
+  <script>
+    const PRESETS = { Original: [100,100,100,0,0,0], Vivid: [105,115,150,0,0,0], "B&W": [100,120,0,0,0,0], Vintage: [105,90,80,60,0,0], Dreamy: [115,85,110,15,2,0], Noir: [90,150,0,0,0,0] };
+    const IDS = ["brightness","contrast","saturate","sepia","blur"];
+    const $ = id => document.getElementById(id), c = $("c"), ctx = c.getContext("2d");
+    let img = null;
+    function placeholder() {
+      const g = ctx.createLinearGradient(0, 0, 600, 400); g.addColorStop(0, "#f97316"); g.addColorStop(1, "#7c3aed");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 600, 400);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 26px system-ui"; ctx.textAlign = "center"; ctx.fillText("Choose a photo above ↑", 300, 210);
+    }
+    function draw() {
+      if (!img) return placeholder();
+      const v = Object.fromEntries(IDS.map(id => [id, $(id).value]));
+      ctx.filter = `brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturate}%) sepia(${v.sepia}%) blur(${v.blur}px)`;
+      ctx.drawImage(img, 0, 0, c.width, c.height); ctx.filter = "none";
+    }
+    Object.entries(PRESETS).forEach(([name, vals]) => {
+      const b = document.createElement("button"); b.textContent = name;
+      b.onclick = () => { IDS.forEach((id, k) => $(id).value = vals[k]); draw(); };
+      $("presets").appendChild(b);
+    });
+    IDS.forEach(id => $(id).oninput = draw);
+    $("file").onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const i = new Image();
+      i.onload = () => { const scale = Math.min(1, 1200 / i.width); c.width = i.width * scale; c.height = i.height * scale; img = i; draw(); };
+      i.src = URL.createObjectURL(f);
+    };
+    $("dl").onclick = () => { const a = document.createElement("a"); a.download = "filtered.png"; a.href = c.toDataURL("image/png"); a.click(); };
+    draw();
+  </script>
+</body>
+</html>

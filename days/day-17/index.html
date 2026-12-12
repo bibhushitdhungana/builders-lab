@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing test · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#4d1f1f;--accent:#fbbf24}</style>
+  <style>
+    .text{font-family:ui-monospace,monospace;font-size:1.2rem;line-height:1.8;background:#1a1d24;padding:18px;border-radius:12px;user-select:none}
+    .text span.ok{color:#34d399}.text span.bad{color:#f87171;background:#7f1d1d}.text span.cur{border-left:2px solid var(--accent)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+    .stats div{background:#1a1d24;border-radius:10px;padding:12px}.stats b{display:block;font-size:1.6rem}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>Typing speed test</h1>
+    <p class="sub">Start typing. The 30-second timer starts on your first key.</p>
+    <div class="stats"><div><b id="wpm">0</b>WPM</div><div><b id="acc">100%</b>Accuracy</div><div><b id="left">30</b>Seconds</div></div>
+    <div class="text" id="text"></div>
+    <input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here…">
+    <div class="row"><button class="primary" id="restart">New text</button><span class="muted">Best: <b id="best">0</b> WPM</span></div>
+  </main>
+  <script>
+    const WORDS = "the of and to in is you that it he was for on are as with his they at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run important until children side feet car mile night walk white sea began grow took river four carry state once book hear stop without second later miss idea enough eat face watch far real almost let above girl sometimes mountain cut young talk soon list song being leave family".split(" ");
+    const $ = id => document.getElementById(id);
+    let target = "", start = null, timer = null, done = false;
+    $("best").textContent = localStorage.getItem("typing-best") || 0;
+    function newText() {
+      target = Array.from({ length: 60 }, () => WORDS[Math.floor(Math.random() * WORDS.length)]).join(" ");
+      $("input").value = ""; $("input").disabled = false; start = null; done = false; clearInterval(timer);
+      $("left").textContent = 30; $("wpm").textContent = 0; $("acc").textContent = "100%"; render(); $("input").focus();
+    }
+    function render() {
+      const typed = $("input").value;
+      $("text").innerHTML = [...target.slice(0, typed.length + 120)].map((ch, i) =>
+        `<span class="${i < typed.length ? (typed[i] === ch ? "ok" : "bad") : i === typed.length ? "cur" : ""}">${ch}</span>`).join("");
+    }
+    function stats() {
+      const typed = $("input").value, secs = start ? (Date.now() - start) / 1000 : 0;
+      const correct = [...typed].filter((c, i) => c === target[i]).length;
+      const wpm = secs ? Math.round(correct / 5 / (secs / 60)) : 0;
+      $("wpm").textContent = wpm; $("acc").textContent = typed.length ? Math.round(correct / typed.length * 100) + "%" : "100%";
+      return wpm;
+    }
+    $("input").addEventListener("input", () => {
+      if (done) return;
+      if (!start) {
+        start = Date.now();
+        timer = setInterval(() => {
+          const left = 30 - Math.floor((Date.now() - start) / 1000);
+          $("left").textContent = Math.max(left, 0); stats();
+          if (left <= 0) {
+            clearInterval(timer); done = true; $("input").disabled = true;
+            const w = stats();
+            if (w > Number(localStorage.getItem("typing-best") || 0)) { localStorage.setItem("typing-best", w); $("best").textContent = w; }
+          }
+        }, 250);
+      }
+      render(); stats();
+    });
+    $("restart").onclick = newText; newText();
+  </script>
+</body>
+</html>

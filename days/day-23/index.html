@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI flashcard maker · Builder's Lab</title>
+  <link rel="stylesheet" href="../base.css">
+  <style>:root{--glow:#123d3a;--accent:#34d399}</style>
+  <style>
+    .card{perspective:1000px;height:220px;cursor:pointer}
+    .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+    .card.flip .inner{transform:rotateY(180deg)}
+    .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;padding:20px;text-align:center;font-size:1.15rem;background:#1a1d24;border:1px solid #2c303a}
+    .back-face{transform:rotateY(180deg);background:#064e3b}
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+  <main class="app">
+    <h1>AI flashcard maker</h1>
+    <p class="sub">Paste your notes and Claude turns them into study flashcards. Tap a card to flip it.</p>
+    <div id="key"></div>
+    <textarea id="notes" placeholder="Paste class notes, a textbook paragraph, anything…"></textarea>
+    <button class="primary" id="make">Make flashcards</button>
+    <p class="muted" id="status"></p>
+    <div id="deck" style="display:none;flex-direction:column;gap:10px">
+      <div class="card" id="card"><div class="inner"><div class="face" id="front"></div><div class="face back-face" id="backFace"></div></div></div>
+      <div class="row"><button id="prev">← Prev</button><span class="muted" id="pos" style="text-align:center"></span><button id="next">Next →</button></div>
+    </div>
+  </main>
+  <script type="module">
+    import { client, BASE, mountKeyBox } from "../ai/claude.js";
+    mountKeyBox(document.getElementById("key"));
+    let cards = JSON.parse(localStorage.getItem("flashcards") || "[]"), i = 0;
+    const $ = id => document.getElementById(id);
+    function show() {
+      if (!cards.length) return;
+      $("deck").style.display = "flex"; $("card").classList.remove("flip");
+      $("front").textContent = cards[i].question; $("backFace").textContent = cards[i].answer;
+      $("pos").textContent = `${i + 1} / ${cards.length}`;
+    }
+    $("card").onclick = () => $("card").classList.toggle("flip");
+    $("prev").onclick = () => { i = (i - 1 + cards.length) % cards.length; show(); };
+    $("next").onclick = () => { i = (i + 1) % cards.length; show(); };
+    const SCHEMA = {
+      type: "object", additionalProperties: false, required: ["cards"],
+      properties: { cards: { type: "array", items: { type: "object", additionalProperties: false, required: ["question", "answer"],
+        properties: { question: { type: "string" }, answer: { type: "string" } } } } },
+    };
+    $("make").onclick = async () => {
+      const notes = $("notes").value.trim(); if (!notes) return;
+      $("status").textContent = "Making cards…";
+      try {
+        const res = await client().beta.messages.create({
+          ...BASE, max_tokens: 16000,
+          output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+          messages: [{ role: "user", content: `Make 8 to 12 short study flashcards from these notes. Questions should test understanding, answers under 25 words.\n\n<notes>\n${notes}\n</notes>` }],
+        });
+        if (res.stop_reason === "refusal") { $("status").textContent = "Claude declined this request."; return; }
+        const text = res.content.filter(b => b.type === "text").map(b => b.text).join("");
+        cards = JSON.parse(text).cards; i = 0;
+        localStorage.setItem("flashcards", JSON.stringify(cards));
+        $("status").textContent = `${cards.length} cards ready.`; show();
+      } catch (e) { $("status").textContent = "Error: " + e.message; }
+    };
+    show();
+  </script>
+</body>
+</html>
