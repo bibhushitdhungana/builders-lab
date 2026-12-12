@@ -15,7 +15,7 @@ function tick() {
 tick();
 
 // 30 dots, one per day. Change CURRENT_DAY as you go.
-const CURRENT_DAY = 1;
+const CURRENT_DAY = 2;
 document.getElementById("day").textContent = CURRENT_DAY;
 const dots = document.getElementById("dots");
 for (let d = 1; d <= 30; d++) {

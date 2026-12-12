@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2 · Bill Splitter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../../">← Builder's Lab</a>
+
+  <main class="app">
+    <h1>Split the Bill</h1>
+    <p class="sub">Who owes what, in seconds.</p>
+
+    <label>Currency
+      <select id="currency">
+        <option value="Rs">Rs (Nepali Rupee)</option>
+        <option value="₹">₹ (Indian Rupee)</option>
+        <option value="$">$ (US Dollar)</option>
+        <option value="€">€ (Euro)</option>
+      </select>
+    </label>
+
+    <label>Bill amount
+      <input id="bill" type="number" min="0" step="any" placeholder="e.g. 2450" inputmode="decimal">
+    </label>
+
+    <label>Tip / service charge</label>
+    <div class="tips" id="tips">
+      <button data-tip="0" class="active">0%</button>
+      <button data-tip="5">5%</button>
+      <button data-tip="10">10%</button>
+      <button data-tip="13">13% VAT</button>
+      <input id="customTip" type="number" min="0" placeholder="Custom %">
+    </div>
+
+    <label>Number of people</label>
+    <div class="people">
+      <button id="minus" aria-label="Fewer people">−</button>
+      <span id="people">2</span>
+      <button id="plus" aria-label="More people">+</button>
+    </div>
+
+    <label class="check"><input type="checkbox" id="roundUp"> Round each share up to a whole number</label>
+
+    <section class="result">
+      <div><span>Tip</span><strong id="tipOut">Rs 0</strong></div>
+      <div><span>Total</span><strong id="totalOut">Rs 0</strong></div>
+      <div class="big"><span>Each person pays</span><strong id="eachOut">Rs 0</strong></div>
+    </section>
+
+    <button id="copy" class="copy">Copy summary for the group chat</button>
+    <p id="copied" class="copied"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
