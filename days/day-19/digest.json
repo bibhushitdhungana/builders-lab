@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-13T13:23:42.789700+00:00",
+  "generated": "2026-12-14T13:58:34.829325+00:00",
   "weather": {
-    "now": 9.5,
+    "now": 9.8,
     "code": 0,
-    "max": 15.3,
-    "min": 6.6,
-    "rain": 100
+    "max": 14.8,
+    "min": 5.8,
+    "rain": 4
   },
   "news": [
     {
-      "title": "Ask HN: What are you optimistic about?",
-      "url": "https://news.ycombinator.com/item?id=50872798",
-      "score": 270
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "score": 398
     },
     {
-      "title": "Disappearing White Christmas",
-      "url": "https://www.adriankrebs.ch/blog/white-christmas/",
-      "score": 60
+      "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+      "score": 586
     },
     {
-      "title": "Memory safe C and C++, checked at compile time",
-      "url": "https://safe-c-project.github.io/",
-      "score": 223
+      "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+      "score": 156
     },
     {
-      "title": "I found re-used images in Alzheimer's papers",
-      "url": "https://science.caseyhandmer.com/alzheimers/",
-      "score": 585
+      "title": "Advent of NT4",
+      "url": "https://movq.de/blog/postings/2026-12-12/0/POSTING-en.html",
+      "score": 55
     },
     {
-      "title": "Engineered fabric cools skin by up to 12\u00b0C in extreme heat",
-      "url": "https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat",
-      "score": 30
+      "title": "Radio ga ga replaces screens with analog dials and e-ink display for AI audio",
+      "url": "https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/",
+      "score": 17
     },
     {
-      "title": "The extended Riemann hypothesis",
-      "url": "https://math.mit.edu/~drew/erh/",
-      "score": 406
+      "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia",
+      "url": "https://vurt.org/articles/leaving-canonical/",
+      "score": 536
     },
     {
-      "title": "Periodic Table of Endangered Elements",
-      "url": "https://www.acs.org/green-chemistry-sustainability/research-innovation/endangered-elements.html",
-      "score": 10
+      "title": "Falsehoods programmers believe about fonts (2018)",
+      "url": "https://github.com/RoelN/Font-Falsehoods",
+      "score": 4
     },
     {
-      "title": "The CertiRocq Verified Compiler",
-      "url": "https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/",
-      "score": 30
+      "title": "HashiCorp HCP Terraform is still down after the weekend",
+      "url": "https://status.hashicorp.com",
+      "score": 12
     }
   ]
 }
