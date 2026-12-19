@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-18T05:16:01.736435+00:00",
+  "generated": "2026-12-19T05:05:17.989690+00:00",
   "weather": {
-    "now": 12.3,
-    "code": 1,
-    "max": 14.3,
-    "min": 2.4,
+    "now": 12.8,
+    "code": 0,
+    "max": 15.5,
+    "min": 3.2,
     "rain": 0
   },
   "news": [
     {
-      "title": "Mistral 5 Nano and Flash",
-      "url": "https://mistral.ai/news/mistral-5/",
-      "score": 1135
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "score": 213
     },
     {
-      "title": "Bill C-22's passage is a generational mistake",
-      "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
-      "score": 1379
+      "title": "Anna's Archive Torrent Swarm Triage",
+      "url": "https://project-elyx.github.io/ATor/",
+      "score": 980
     },
     {
-      "title": "Gmail \"Send as\" for third-party accounts is staying",
-      "url": "https://support.google.com/mail/answer/17101213?hl=en",
-      "score": 163
+      "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
+      "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
+      "score": 112
     },
     {
-      "title": "Keycloak authentication bypass/account takeover vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
-      "score": 318
+      "title": "Muse Glimmer 1.5",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "score": 413
     },
     {
-      "title": "Goodbye Electron: Native desktop and web on Rune",
-      "url": "https://opencode.ai/changelog/v2.6.0",
-      "score": 868
+      "title": "Ask HN: How can one help improve open models?",
+      "url": "https://news.ycombinator.com/item?id=50960937",
+      "score": 88
     },
     {
-      "title": "Internet Friends",
-      "url": "https://xkcd.com/3338/",
-      "score": 2295
+      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "score": 218
     },
     {
-      "title": "Mathocalypse Tracker",
-      "url": "https://defensesindepth.bio/mathocalypse-tracker/",
-      "score": 103
+      "title": "1970s Houseplants",
+      "url": "https://www.goretro.com/2015/09/its-jungle-in-there-invasion-of-1970s.html",
+      "score": 30
     },
     {
-      "title": "Formally Verifying Signal's Security at the Machine-Code Level",
-      "url": "https://arxiv.org/abs/2612.26424",
-      "score": 29
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "score": 381
     }
   ]
 }
