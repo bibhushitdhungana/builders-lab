@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-23T05:56:27.413624+00:00",
+  "generated": "2026-12-24T05:59:08.197500+00:00",
   "weather": {
-    "now": 18.3,
-    "code": 2,
-    "max": 19.2,
-    "min": 8.1,
+    "now": 20.4,
+    "code": 0,
+    "max": 20.8,
+    "min": 10.0,
     "rain": 0
   },
   "news": [
     {
-      "title": "Starship Caught",
-      "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
-      "score": 1302
+      "title": "A sonnet for another machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "score": 285
     },
     {
-      "title": "Tell HN: Upvote interesting stories on /newest",
-      "url": "https://news.ycombinator.com/item?id=51008888",
-      "score": 677
+      "title": "We are entering the software singularity",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "score": 570
     },
     {
-      "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
-      "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
-      "score": 33
+      "title": "Shellvetica",
+      "url": "https://eieio.games/shellvetica/",
+      "score": 1007
     },
     {
-      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "url": "https://mistral.ai/news/mistral-discovery/",
-      "score": 1415
+      "title": "The PalmPilot was a software wonderland\u2013no app store required",
+      "url": "https://www.fastcompany.com/91648185/palmpilot-apps",
+      "score": 79
     },
     {
-      "title": "OpenRouter Introduces \"Verified ZDR\"",
-      "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
-      "score": 422
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "score": 221
     },
     {
-      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-      "url": "https://news.ycombinator.com/item?id=51016411",
-      "score": 330
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "score": 356
     },
     {
-      "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
-      "url": "https://mistral.ai/pricing/",
-      "score": 231
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "score": 394
     },
     {
-      "title": "New York governor vetoes threat to the open web",
-      "url": "https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web",
-      "score": 388
+      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+      "score": 170
     }
   ]
 }
