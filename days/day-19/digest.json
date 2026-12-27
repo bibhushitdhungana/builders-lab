@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-26T05:48:36.958890+00:00",
+  "generated": "2026-12-27T05:39:56.714862+00:00",
   "weather": {
-    "now": 21.9,
-    "code": 2,
-    "max": 22.5,
-    "min": 13.4,
-    "rain": 0
+    "now": 19.8,
+    "code": 3,
+    "max": 20.0,
+    "min": 13.3,
+    "rain": 6
   },
   "news": [
     {
-      "title": "Freenet 1.0",
-      "url": "https://freenet.org/about/news/freenet-1-0/",
-      "score": 905
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "score": 913
     },
     {
-      "title": "Ask HN: What fiction books have you been reading in 2026?",
-      "url": "https://news.ycombinator.com/item?id=51053147",
-      "score": 284
+      "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+      "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+      "score": 134
     },
     {
-      "title": "Thin NbP wires outperform copper in computer chips",
-      "url": "https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/",
-      "score": 47
+      "title": "New Model Decay",
+      "url": "https://jeremycai.com/writing/new-model-decay",
+      "score": 17
     },
     {
-      "title": "End of an Era",
-      "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
-      "score": 186
+      "title": "Meta-Review Identifies What Works and What Doesn't, to Reduce Crime and Violence",
+      "url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and",
+      "score": 18
     },
     {
-      "title": "Inference Cooperative",
-      "url": "https://docs.inference.coop/",
-      "score": 332
+      "title": "OSAI Defense: AI You Control, Not AI That Controls You",
+      "url": "https://osaidefense.org/",
+      "score": 15
     },
     {
-      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
-      "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
-      "score": 151
+      "title": "Tell HN: Everyone is building something and no one is using anything",
+      "url": "https://news.ycombinator.com/item?id=51061881",
+      "score": 1527
     },
     {
-      "title": "Goodbye, Indie Hacking",
-      "url": "https://www.coryzue.com/writing/the-end-of-an-era/",
-      "score": 43
+      "title": "Dither is a programming language for creative coding",
+      "url": "https://dither-lang.netlify.app/",
+      "score": 20
     },
     {
-      "title": "150 Years of the Telephone",
-      "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
-      "score": 79
+      "title": "WorldFlow \u2013 Large-scale Text-to-Video Generation in Representation Space",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "score": 8
     }
   ]
 }
