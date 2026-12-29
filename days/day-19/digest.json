@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-28T06:19:24.177273+00:00",
+  "generated": "2026-12-29T07:00:09.231520+00:00",
   "weather": {
-    "now": 17.9,
-    "code": 3,
-    "max": 19.9,
-    "min": 12.2,
-    "rain": 10
+    "now": 19.2,
+    "code": 2,
+    "max": 19.2,
+    "min": 10.4,
+    "rain": 18
   },
   "news": [
     {
-      "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
-      "url": "https://axxzywastaken.github.io/aurora-feed/",
-      "score": 348
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "score": 387
     },
     {
-      "title": "Writing Leads to Thinking",
-      "url": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
-      "score": 139
+      "title": "AI Is Making Everything Sound the Same",
+      "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
+      "score": 39
     },
     {
-      "title": "University of Arizona Systems Down After Cybersecurity Incident",
-      "url": "https://it.arizona.edu/incident",
+      "title": "rm -rf /usr (2011)",
+      "url": "https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123",
       "score": 43
     },
     {
-      "title": "Pulling up the ladder, locking down the future",
-      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
-      "score": 1312
+      "title": "Claymation with Three.js",
+      "url": "https://github.com/fournarin/claymation",
+      "score": 776
     },
     {
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "score": 789
+      "title": "Humane",
+      "url": "https://www.yanirnulman.com/humane",
+      "score": 156
     },
     {
-      "title": "Ansible Galaxy down over 24 hours, no ETA for recovery",
-      "url": "https://status.ansible.community",
-      "score": 117
+      "title": "OpenRouter for Uncensored Models",
+      "url": "https://openuncensored.com",
+      "score": 124
     },
     {
-      "title": "Ask HN: What are you building in your Christmas holidays?",
-      "url": "https://news.ycombinator.com/item?id=51080177",
-      "score": 68
+      "title": "The Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "score": 478
     },
     {
-      "title": "AI in 2050: Three obsessions and a utopia",
-      "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
-      "score": 87
+      "title": "NetBSD: The operating system that refuses to retire",
+      "url": "https://yespress.io/netbsd",
+      "score": 51
     }
   ]
 }
