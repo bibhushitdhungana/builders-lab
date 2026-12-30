@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-29T07:00:09.231520+00:00",
+  "generated": "2026-12-30T06:14:48.253578+00:00",
   "weather": {
-    "now": 19.2,
-    "code": 2,
-    "max": 19.2,
-    "min": 10.4,
-    "rain": 18
+    "now": 18.3,
+    "code": 0,
+    "max": 18.5,
+    "min": 10.2,
+    "rain": 2
   },
   "news": [
     {
-      "title": "Removing a fraud prevention test from Claude",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-      "score": 387
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "score": 955
     },
     {
-      "title": "AI Is Making Everything Sound the Same",
-      "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
-      "score": 39
+      "title": "Ask HN: Best short but information dense books?",
+      "url": "https://news.ycombinator.com/item?id=51109767",
+      "score": 459
     },
     {
-      "title": "rm -rf /usr (2011)",
-      "url": "https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123",
-      "score": 43
+      "title": "France's National Assembly website defaced",
+      "url": "https://www.assemblee-nationale.fr/",
+      "score": 61
     },
     {
-      "title": "Claymation with Three.js",
-      "url": "https://github.com/fournarin/claymation",
-      "score": 776
+      "title": "Happy 17th Birthday to Krebsonsecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "score": 222
     },
     {
-      "title": "Humane",
-      "url": "https://www.yanirnulman.com/humane",
-      "score": 156
+      "title": "Europe's Electricity, Live",
+      "url": "https://380kv.eu/",
+      "score": 651
     },
     {
-      "title": "OpenRouter for Uncensored Models",
-      "url": "https://openuncensored.com",
-      "score": 124
+      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
+      "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
+      "score": 257
     },
     {
-      "title": "The Mind of a DeepSeek Engineer",
-      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
-      "score": 478
+      "title": "The next wave of software innovation will come from removing layers",
+      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+      "score": 206
     },
     {
-      "title": "NetBSD: The operating system that refuses to retire",
-      "url": "https://yespress.io/netbsd",
-      "score": 51
+      "title": "Why is everyone making the same game?",
+      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+      "score": 448
     }
   ]
 }
