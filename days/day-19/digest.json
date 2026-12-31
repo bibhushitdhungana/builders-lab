@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-30T06:14:48.253578+00:00",
+  "generated": "2026-12-31T06:13:14.305070+00:00",
   "weather": {
-    "now": 18.3,
+    "now": 17.7,
     "code": 0,
-    "max": 18.5,
-    "min": 10.2,
-    "rain": 2
+    "max": 18.6,
+    "min": 7.7,
+    "rain": 0
   },
   "news": [
     {
-      "title": "A 26-year-old glibc bug that gives you root without a password",
-      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
-      "score": 955
+      "title": "Request Your Claude Data",
+      "url": "https://declauding.org/",
+      "score": 159
     },
     {
-      "title": "Ask HN: Best short but information dense books?",
-      "url": "https://news.ycombinator.com/item?id=51109767",
-      "score": 459
+      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "score": 24
     },
     {
-      "title": "France's National Assembly website defaced",
-      "url": "https://www.assemblee-nationale.fr/",
-      "score": 61
+      "title": "We live in a poorly written sci-fi movie",
+      "url": "https://galshaya.com/sci-fi",
+      "score": 73
     },
     {
-      "title": "Happy 17th Birthday to Krebsonsecurity.com",
-      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
-      "score": 222
+      "title": "NIST \u2013 Cryptographic Algorithm Transitions",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "score": 472
     },
     {
-      "title": "Europe's Electricity, Live",
-      "url": "https://380kv.eu/",
-      "score": 651
+      "title": "Ladybird is now available for Windows",
+      "url": "https://ladybird.org/posts/windows-alpha/",
+      "score": 1052
     },
     {
-      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
-      "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
-      "score": 257
+      "title": "Computer, Please",
+      "url": "https://computerplease.dev/",
+      "score": 124
     },
     {
-      "title": "The next wave of software innovation will come from removing layers",
-      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
-      "score": 206
+      "title": "Vegetables are now half as nutritious than 60 years ago",
+      "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html",
+      "score": 302
     },
     {
-      "title": "Why is everyone making the same game?",
-      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
-      "score": 448
+      "title": "How LLMs work, an intuitive and visual guide",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "score": 904
     }
   ]
 }
