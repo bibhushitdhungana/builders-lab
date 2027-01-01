@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-31T06:13:14.305070+00:00",
+  "generated": "2027-01-01T06:47:33.696601+00:00",
   "weather": {
-    "now": 17.7,
+    "now": 19.6,
     "code": 0,
-    "max": 18.6,
-    "min": 7.7,
+    "max": 19.6,
+    "min": 9.9,
     "rain": 0
   },
   "news": [
     {
-      "title": "Request Your Claude Data",
-      "url": "https://declauding.org/",
-      "score": 159
+      "title": "The Last Shelf \u2013 A Project to Decentralize Anna's Archive",
+      "url": "https://thelastshelf.org/",
+      "score": 231
     },
     {
-      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
-      "url": "https://www.hallattorneys.com/dockets/anthropic",
-      "score": 24
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "url": "https://river.ai/river-1-base",
+      "score": 771
     },
     {
-      "title": "We live in a poorly written sci-fi movie",
-      "url": "https://galshaya.com/sci-fi",
-      "score": 73
+      "title": "Squid reveal a different evolutionary route to complex nervous systems",
+      "url": "https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/",
+      "score": 53
     },
     {
-      "title": "NIST \u2013 Cryptographic Algorithm Transitions",
-      "url": "https://csrc.nist.gov/projects/crypto-transitions",
-      "score": 472
+      "title": "Bliss lies on the other side of boredom",
+      "url": "https://www.henrikkarlsson.xyz/p/boredom",
+      "score": 54
     },
     {
-      "title": "Ladybird is now available for Windows",
-      "url": "https://ladybird.org/posts/windows-alpha/",
-      "score": 1052
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "score": 812
     },
     {
-      "title": "Computer, Please",
-      "url": "https://computerplease.dev/",
-      "score": 124
+      "title": "The Joy of Kintsugi",
+      "url": "https://www.autodidacts.io/the-joy-of-kintsugi/",
+      "score": 36
     },
     {
-      "title": "Vegetables are now half as nutritious than 60 years ago",
-      "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html",
-      "score": 302
+      "title": "Brain scans show children with ADHD fall into 2 opposite neurological profiles",
+      "url": "https://www.sciencealert.com/brain-scans-suggest-children-with-adhd-actually-fall-into-2-opposite-neurological-profiles",
+      "score": 59
     },
     {
-      "title": "How LLMs work, an intuitive and visual guide",
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "score": 904
+      "title": "Show HN: PhotoBomb3D \u2013 Print any image and fold it into a 3D cube",
+      "url": "https://henrygetz.github.io/PhotoBomb3D/",
+      "score": 10
     }
   ]
 }
